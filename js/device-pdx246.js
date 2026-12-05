@@ -45,6 +45,13 @@ export const pdx246 = {
 
   releases: [
     {
+      tag: "v5.2.0.22-20261205",
+      file: "Sailfish_OS-5.2.0.22-pdx246-0.0.1.202612051410.zip",
+      size: 887038282,
+      sha256: "b91be1a23ec324444ffe448af75d2bf9948a2aa9a226a8f18508338c8c8b401a",
+      url: "https://github.com/sailfishos-sony-pdx246/main/releases/tag/v5.2.0.22-20261205",
+    },
+    {
       tag: "v5.2.0.22-20261121",
       file: "Sailfish_OS-5.2.0.22-pdx246-0.0.1.202611210911.zip",
       size: 886602322,
@@ -80,7 +87,7 @@ export const pdx246 = {
     releases: [
       {
         tag: "v23.2-20261128",
-        tested: false,
+        tested: true,
         url: "https://github.com/johanneszab/lineageos-pdx246-releases/releases/tag/v23.2-20261128",
         zip: {
           file: "lineage-23.2-20261128-UNOFFICIAL-pdx246.zip",
