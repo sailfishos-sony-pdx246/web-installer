@@ -33,7 +33,7 @@ export function normalizeUnlockCode(s) {
 
 // Opens and checks an OTA zip for this flow: the device, the Android version, the partitions,
 // and then every partition unpacked against its checksum. Any LineageOS 23.2 build passes;
-// release is the tested release it is (by SHA-256), or null.
+// release is the known release it is (by SHA-256; see its tested flag), or null.
 // onStatus(text) reports progress. Returns { pkg, release, sha256 }.
 export async function checkLineageZip(file, profile, onStatus = () => {}) {
   onStatus("Reading the zip…");

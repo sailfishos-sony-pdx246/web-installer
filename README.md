@@ -29,9 +29,11 @@ and the attention cues (no click was needed). Not yet tested on macOS.
 - **Files.** The user picks the image zip as downloaded; the page reads it in place, without
   unpacking it. It identifies the release by its SHA-256 and checks the CRC-32 of every image
   it will write before the phone is touched. Any LineageOS 23.2 build is accepted: its images
-  and its OTA zip are compared with the SHA-256 sums of the releases tested with Sailfish OS
-  (`lineage.releases` in `js/device-pdx246.js`), an untested build gets a note, and images from
-  two different tested releases need a confirmation.
+  and its OTA zip are compared with the SHA-256 sums of the published releases the page knows
+  (`lineage.releases` in `js/device-pdx246.js`, each marked whether Sailfish OS was tested on
+  it), a build that is not tested gets a note, and images from two different known releases
+  need a confirmation. For the OTA zip, the page suggests the newest release, for its security
+  fixes.
 - **Operations.** The page reads `flash-config.sh` from the zip and runs its `FLASH_OPS`
   with flash.sh's semantics: `getvar_fail_if` before anything changes, `flash`,
   `flash_dont_fail` (30 retries), `run fastboot --set-active=…`, `run fastboot reboot …`,
@@ -63,7 +65,7 @@ are needed: without an update applied by the phone, there is no Virtual A/B merg
 - **The zip.** The page reads `payload.bin` in place (format "CrAU", AOSP's
   `update_metadata.proto`): a full payload holds each partition as operations on 4 KiB blocks,
   REPLACE, REPLACE_XZ, REPLACE_BZ and ZERO, with a SHA-256 for every operation's data and every
-  partition. Before the phone is touched, it recognises a tested release by its SHA-256, refuses
+  partition. Before the phone is touched, it recognises a known release by its SHA-256, refuses
   a zip for another device or another Android version (LineageOS 24 is Android 17), and unpacks
   every partition once against its checksum: 6.1 GB, a few minutes. Its own XZ (`js/xz.js`) and
   bzip2 (`js/bzip2.js`) decompressors do the unpacking; blocks that repeat one 4-byte value,

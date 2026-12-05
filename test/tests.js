@@ -409,10 +409,33 @@ async function testRealOta() {
   check("real OTA: speed", true, `${(total / 1e9).toFixed(2)} GB in ${(ms / 1000).toFixed(0)} s, ${(total / 1e6 / (ms / 1000)).toFixed(0)} MB/s`);
 }
 
+// The device profile's LineageOS releases, edited by hand for each release: newest first, each
+// with its tested flag, its page, and the sums of its zip and of every image the page uses.
+function testProfile() {
+  const rel = pdx246.lineage.releases;
+  const hex = /^[0-9a-f]{64}$/;
+  check("profile: LineageOS releases newest first", rel.every((r, i) => i === 0 || rel[i - 1].tag > r.tag), rel.map((r) => r.tag).join(" "));
+  check("profile: a LineageOS release tested with Sailfish OS", rel.some((r) => r.tested === true));
+  for (const r of rel) {
+    const date = r.tag.replace(/^v23\.2-/, "");
+    const problems = [];
+    if (!/^v23\.2-\d{8}$/.test(r.tag)) problems.push("tag");
+    if (typeof r.tested !== "boolean") problems.push("tested");
+    if (r.url !== `${pdx246.lineage.url}/tag/${r.tag}`) problems.push("url");
+    if (r.zip.file !== `lineage-23.2-${date}-UNOFFICIAL-pdx246.zip` || !(r.zip.size > 0) || !hex.test(r.zip.sha256)) problems.push("zip");
+    for (const name of pdx246.lineage.imageNames) {
+      const im = r.images[name];
+      if (!im || !(im.size > 0) || im.size % 4096 !== 0 || !hex.test(im.sha256)) problems.push(name);
+    }
+    check(`profile: LineageOS ${r.tag} complete`, problems.length === 0, problems.join(", "));
+  }
+}
+
 async function main() {
   const expected = JSON.parse(await (await blob("expected.json")).text());
   const only = params.get("only");
   const all = {
+    profile: testProfile,
     hashes: testHashes,
     zip: () => testZip(expected),
     sparse: () => testSparse(expected),

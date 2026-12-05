@@ -68,16 +68,36 @@ export const pdx246 = {
   ],
 
   // LineageOS 23.2 for pdx246 (Android 16) on slot a, which Sailfish OS runs on: any of its
-  // builds. The releases Sailfish OS was tested with are listed, newest first: their images
-  // (to install again over Sailfish OS and to go back, INSTALL.md sections 4 and 5) and their
-  // OTA zips (to install from Sony's Android). Other 23.2 builds are accepted with a note.
+  // builds. The published releases this page knows are listed, newest first, with the SHA-256
+  // sums of their images (to install again over Sailfish OS and to go back, INSTALL.md
+  // sections 4 and 5) and of their OTA zips (to install from Sony's Android); tested: whether
+  // Sailfish OS was tested on that release. The page suggests the newest, for its security
+  // fixes. Other 23.2 builds, and releases not tested, are accepted with a note.
   lineage: {
     url: "https://github.com/johanneszab/lineageos-pdx246-releases/releases",
     // LineageOS 23.2 is Android 16; an OTA zip of another Android version is refused.
     sdkLevel: "36",
     releases: [
       {
+        tag: "v23.2-20261128",
+        tested: false,
+        url: "https://github.com/johanneszab/lineageos-pdx246-releases/releases/tag/v23.2-20261128",
+        zip: {
+          file: "lineage-23.2-20261128-UNOFFICIAL-pdx246.zip",
+          size: 1393298875,
+          sha256: "d512e51ea2ae7677f45c97eb23a421afc65b31e0d8625a73967818849fb9e754",
+        },
+        images: {
+          "boot.img": { size: 100663296, sha256: "cc0183bdba41d62825020b3adcf28b6f0d0f9e69675a6347d6ce52a7fe8e1429" },
+          "vendor_boot.img": { size: 100663296, sha256: "fab116c9493dfa8b17bce214f4106ddc1b910ea733acbdd3cf0688413ba257da" },
+          "dtbo.img": { size: 25165824, sha256: "6bfe5ecaea11cc107b5f0638294bb2d140ddf49d2d063f8a6252ce5e491acebc" },
+          "vendor_dlkm.img": { size: 69554176, sha256: "57e8fc3aaa2c096cec0d260625a6672ee98bf7bc5961e62c05ec4f70f43b9303" },
+          "recovery.img": { size: 104857600, sha256: "db704cb7a9f809f870512a5f4d3ae17839ebba12413cd71429ef54edfdedfae0" },
+        },
+      },
+      {
         tag: "v23.2-20261102",
+        tested: true,
         url: "https://github.com/johanneszab/lineageos-pdx246-releases/releases/tag/v23.2-20261102",
         zip: {
           file: "lineage-23.2-20261102-UNOFFICIAL-pdx246.zip",
@@ -94,6 +114,7 @@ export const pdx246 = {
       },
       {
         tag: "v23.2-20260924",
+        tested: true,
         url: "https://github.com/johanneszab/lineageos-pdx246-releases/releases/tag/v23.2-20260924",
         zip: {
           file: "lineage-23.2-20260924-UNOFFICIAL-pdx246.zip",
