@@ -45,6 +45,13 @@ export const pdx246 = {
 
   releases: [
     {
+      tag: "v5.2.0.22-20261212",
+      file: "Sailfish_OS-5.2.0.22-pdx246-0.0.1.202612120634.zip",
+      size: 888176857,
+      sha256: "a4105dd1ff1364e0347b4d7178f5ffb6197bcf6ee7eda98e37a5faa76c0f5c17",
+      url: "https://github.com/sailfishos-sony-pdx246/main/releases/tag/v5.2.0.22-20261212",
+    },
+    {
       tag: "v5.2.0.22-20261211",
       file: "Sailfish_OS-5.2.0.22-pdx246-0.0.1.202612111308.zip",
       size: 887717988,
